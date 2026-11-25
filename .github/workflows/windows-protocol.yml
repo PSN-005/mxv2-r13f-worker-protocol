@@ -1,0 +1,38 @@
+name: Windows x64 Worker protocol (unsigned, development only)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  windows-protocol:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Restore Windows x64 apphost and publish single EXE
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $p = 'tests/R13F.Worker.CompileOnly.csproj'
+          dotnet restore $p --runtime win-x64 --configfile NuGet.Config -p:PublishSingleFile=true -p:SelfContained=false
+          if ($LASTEXITCODE -ne 0) { throw 'RESTORE_FAILED' }
+          dotnet publish $p --configuration Release --runtime win-x64 --self-contained false --no-restore -p:PublishSingleFile=true -p:PublishAot=false -p:PublishTrimmed=false -p:PublishReadyToRun=false -p:DebugType=none -p:DebugSymbols=false --output out
+          if ($LASTEXITCODE -ne 0) { throw 'PUBLISH_FAILED' }
+          $items = @(Get-ChildItem -LiteralPath out -Force)
+          if ($items.Count -ne 1 -or $items[0].Name -cne 'R13F.Worker.CompileOnly.exe' -or $items[0].PSIsContainer) { throw 'UNEXPECTED_ARTIFACT_MEMBERSHIP' }
+          Write-Host "R1C19_PUBLISH_SHAPE=PASS_SINGLE_EXE"
+          Write-Host "R1C19_UNSIGNED_SHA256=$((Get-FileHash out/R13F.Worker.CompileOnly.exe -Algorithm SHA256).Hash)"
+      - name: Run four local Worker protocol tests
+        shell: pwsh
+        run: ./tests/Test-WorkerProtocol.ps1
+      - name: Record unsigned CI artifact for provenance review
+        uses: actions/upload-artifact@v4
+        with:
+          name: r1c19-unsigned-win-x64-worker
+          path: out/R13F.Worker.CompileOnly.exe
+          if-no-files-found: error
