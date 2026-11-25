@@ -13,22 +13,24 @@ deployment gates, signing credentials, or production services.
 ## Requirements
 
 - Windows x64
-- .NET 8 runtime
+- .NET 10 runtime
 
 ## Verified qualification
 
-- GitHub-hosted Windows protocol tests: PASS 4/4
-- Windows version metadata: PASS
+- Historical .NET 8 protocol tests: PASS 4/4
+- Historical .NET 8 version metadata: PASS
 - Product version: 0.1.0
 - File version: 0.1.0.0
-- CI commit: dc1ef942e33d99b5b6ab0d606d22ec3fed48d988
+- Historical .NET 8 CI commit: dc1ef942e33d99b5b6ab0d606d22ec3fed48d988
 
 ## Candidate artifact
 
 R13F.Worker.CompileOnly.exe
 
-Unsigned SHA-256:
+Historical .NET 8 unsigned SHA-256:
 0206754F0A6860D29462271800FBCE470FD340A5F4F901D9D09ED79FB8112D7C
+
+.NET 10 CI qualification and artifact hash: PENDING
 
 ## Security and release status
 

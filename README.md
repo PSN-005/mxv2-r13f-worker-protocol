@@ -19,7 +19,7 @@ Wrong mode, prefix, or nonce format return `64`, `65`, or `66`, respectively.
 Use GitHub Actions **Windows x64 Worker protocol** on a GitHub-hosted Windows
 runner. It publishes a framework-dependent `win-x64` single-file executable
 and runs four protocol-only tests. No privileged services or production gates
-are involved. The Windows environment needs .NET 8 installed.
+are involved. The Windows environment needs .NET 10 installed.
 
 ## Code signing policy
 
