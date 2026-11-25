@@ -46,8 +46,10 @@ activation in SignPath.
 ## Product metadata
 
 Proposed product name: MX-V2 R13F Worker Protocol
-Release version: TO BE APPROVED
-Binary version attributes: TO BE CONFIGURED
+Release version: 0.1.0 PROPOSED; publication approval pending
+Binary version attributes: VERIFIED on .NET 10 Windows CI run 45565537177
+FileVersion: 0.1.0.0; ProductVersion: 0.1.0
+ProductName: MX-V2 R13F Worker Protocol
 Publisher/signature status: UNSIGNED
 
 ## Privacy
@@ -60,7 +62,7 @@ This statement must be rechecked for each release.
 
 - Confirm and activate signing approval roles
 - Verify GitHub repository protection and review settings
-- Finalize product and binary version metadata
+- Configure signing-service metadata restrictions after acceptance
 - Complete remaining publication-security checks
 - Publish an authorized documented OSS release
 - Apply to SignPath Foundation

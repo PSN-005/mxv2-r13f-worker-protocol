@@ -9,11 +9,17 @@ separate MX-V2 Broker, D2, I05/I06, signing keys, protected
 policies, deployment gates, or production components.
 
 Before public release:
-- Complete the full repository and Git-history security review.
+- Complete manual repository and Git-history security review.
 - Confirm required copyright and attribution notices.
 - Verify dependencies, account MFA, and release approvers.
-- Correct outdated source-status comments and rerun CI.
+- Independently verify the final public release artifact and build origin.
 - Prepare a documented open-source release.
+
+Completed technical preparation (not publication clearance):
+- Source-status comment corrected and CI rerun.
+- .NET 10 Windows CI run 45565537177: protocol 4/4 and metadata PASS.
+- Automated historical indicator scan completed with no listed findings.
+- Manual source, policy, copyright and provenance review remains open.
 
 SignPath application: NOT SUBMITTED.
 Protected Broker admission: NOT ATTEMPTED.

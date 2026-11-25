@@ -7,8 +7,10 @@ Laptop 1. A hash match is not publisher authentication.
 Proposed SignPath Foundation process, **subject to approval**:
 
 - Code signing roles: maintainers as authors; reviewed PRs from contributors;
-  designated approvers for each release. Names/groups must be filled in before
-  application. MFA required for all maintainers and SignPath users.
+  designated approvers for each release. Proposed author, reviewer and
+  per-release signing approver: PSN-005. No additional approvers appointed.
+  Roles are not yet activated in SignPath. MFA is required for all
+  maintainers and SignPath users.
 - Only artifacts originating from reviewed source commits built on a GitHub-
   hosted runner may be considered for future signature requests.
 - Signing requests require manual release approval and origin verification.
