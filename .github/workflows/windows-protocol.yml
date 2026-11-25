@@ -27,6 +27,19 @@ jobs:
           if ($items.Count -ne 1 -or $items[0].Name -cne 'R13F.Worker.CompileOnly.exe' -or $items[0].PSIsContainer) { throw 'UNEXPECTED_ARTIFACT_MEMBERSHIP' }
           Write-Host "R1C19_PUBLISH_SHAPE=PASS_SINGLE_EXE"
           Write-Host "R1C19_UNSIGNED_SHA256=$((Get-FileHash out/R13F.Worker.CompileOnly.exe -Algorithm SHA256).Hash)"
+      - name: Verify Windows executable version metadata
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $exe = (Resolve-Path 'out/R13F.Worker.CompileOnly.exe').Path
+          $info = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($exe)
+          Write-Host "R1C23_FILE_VERSION=$($info.FileVersion)"
+          Write-Host "R1C23_PRODUCT_VERSION=$($info.ProductVersion)"
+          Write-Host "R1C23_PRODUCT_NAME=$($info.ProductName)"
+          if ($info.FileVersion -ne '0.1.0.0') { throw 'FILE_VERSION_MISMATCH' }
+          if ($info.ProductVersion -notin @('0.1.0', '0.1.0.0')) { throw 'PRODUCT_VERSION_MISMATCH' }
+          if ($info.ProductName -cne 'MX-V2 R13F Worker Protocol') { throw 'PRODUCT_NAME_MISMATCH' }
+          Write-Host 'R1C23_WINDOWS_VERSION_METADATA=PASS'
       - name: Run four local Worker protocol tests
         shell: pwsh
         run: ./tests/Test-WorkerProtocol.ps1
