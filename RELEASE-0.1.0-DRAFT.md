@@ -39,6 +39,13 @@ Historical .NET 8 unsigned SHA-256:
 Current .NET 10 unsigned SHA-256:
 339B2E39C6C842F7B13AA51C42BA2158D566BBDECCBD6E4F50ED95E565BA5784
 
+Independent artifact verification (R1C30): PASS
+- CI run: 45565537177
+- Downloaded artifact contains exactly one expected executable
+- Executable size: 170064 bytes
+- Downloaded SHA-256 matches the Windows CI record
+- This check does not establish a trusted publisher signature
+
 ## Security and release status
 
 - License: Apache-2.0

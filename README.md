@@ -30,6 +30,7 @@ Refer to [CODE-SIGNING-POLICY.md](CODE-SIGNING-POLICY.md).
 
 ## Release readiness
 
-Before public release: confirm the right to license the source, select and
-approve an OSI-approved license, confirm no proprietary content, review CI
-workflow safety, enable account MFA, and create a genuine public release.
+Apache-2.0 has been approved for this isolated Worker only.
+Before public release: confirm copyright and attribution, complete the
+remaining source/history and disclosure review, verify release controls,
+and explicitly authorize publication. Signing is not yet active.
