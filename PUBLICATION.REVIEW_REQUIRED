@@ -1,0 +1,20 @@
+R1C21 publication status
+
+The authorized project maintainer approved Apache License 2.0
+for the isolated MX-V2 R13F Worker on 2026-11-25.
+
+Scope: this Worker repository only.
+No license or publication authorization is asserted for
+separate MX-V2 Broker, D2, I05/I06, signing keys, protected
+policies, deployment gates, or production components.
+
+Before public release:
+- Complete the full repository and Git-history security review.
+- Confirm required copyright and attribution notices.
+- Verify dependencies, account MFA, and release approvers.
+- Correct outdated source-status comments and rerun CI.
+- Prepare a documented open-source release.
+
+SignPath application: NOT SUBMITTED.
+Protected Broker admission: NOT ATTEMPTED.
+Production gate: CLOSED.
