@@ -1,5 +1,5 @@
 // MX-V2 R13F WORKER PROTOCOL SOURCE CANDIDATE.
-// NOT BUILT, NOT TESTED, NOT SIGNED, NOT ADMITTED.
+// WINDOWS CI PROTOCOL 4/4 PASS; UNSIGNED, NOT ADMITTED.
 // Must be compiled as the EXE named in a signed R13D release manifest.
 using System;
 using System.IO;
